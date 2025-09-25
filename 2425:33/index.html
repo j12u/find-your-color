@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="indexstyle.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simplex-noise@2.4.0/simplex-noise.js"></script>
+    <script src="intro.js" defer></script>
+</head>
+<body>
+    <!-- 노이즈를 표시할 캔버스 -->
+    <div id="noise-container"></div>
+
+    <!-- 메인 페이지로 이동 버튼 -->
+    <div id="main-page-container" class="container">
+        <!-- 팝업 버튼 -->
+        <div class="popup" onclick="togglePopup()">
+            <span>what's this</span>
+            <span>place for?</span>
+        </div>
+
+        <div class="popuptext" id="myPopup">
+            <h3>Find Your Own Color Based on Your Personality</h3>
+            <p>This website is a place where you can explore your personality and visually experience the process.
+                As you answer the questions, your choices are represented as colors, which blend together to create your own color in the end.
+            </p>
+            <p>Enjoy the journey of self-discovery and finding your true colors!</p>
+            <button class="close-button" onclick="closePopup(event)">Close</button>
+        </div>
+
+        <!-- 시작 버튼 -->
+        <button id="startButton">Get start</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 팝업 토글 함수
+        function togglePopup() {
+            var popup = document.getElementById("myPopup");
+            popup.classList.toggle("show");
+            console.log("Popup status:", popup.classList.contains("show") ? "Open" : "Closed");
+        }
+    
+        // 팝업 닫기 함수 (추가)
+        function closePopup(event) {
+            // 부모 요소의 클릭 이벤트 전파를 막음
+            event.stopPropagation();
+            var popup = document.getElementById("myPopup");
+            popup.classList.remove("show");
+            console.log("Popup closed.");
+        }
+    
+        // 시작 버튼 이벤트 리스너
+        document.getElementById("startButton").addEventListener("click", function() {
+            console.log("Navigating to index.html...");
+            window.location.href = "question.html"; // question.html로 이동
+        });
+
+        function setViewportHeight() {
+          const vh = window.innerHeight * 0.01;
+          document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        window.addEventListener('load', setViewportHeight);
+        window.addEventListener('resize', setViewportHeight);
+    </script>
+    
+</body>
+</html>

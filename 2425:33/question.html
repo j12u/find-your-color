@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Color</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+   <script>
+    function setViewportHeight() {
+      const vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+    window.addEventListener('load', setViewportHeight);
+    window.addEventListener('resize', setViewportHeight);
+  </script>
+
+  <!-- p5.js 먼저 로드 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+  
+  <!-- Simplex Noise 전역 변수로 로드 -->
+  <script src="https://cdn.jsdelivr.net/npm/simplex-noise@2.4.0/simplex-noise.js"></script>
+  
+  <!-- 모듈 스크립트 로드 (question.js와 resultPage.js는 SimplexNoise를 전역 변수로 접근 가능) -->
+  <script type="module" src="question.js"></script>
+  <script type="module" src="resultPage.js"></script>
+  
+  <!-- noise.js는 defer로 로드하여 DOM이 완전히 로드된 후 실행 -->
+  <script src="noise.js" defer></script>
+</head>
+<body>
+  <div id="mobile-container">
+    <div id="noise-container"></div>
+    <div id="gradient-box"></div>
+    <div id="progress-numbers" style="text-align: center; margin-bottom: 20px;"></div>
+  
+    <div id="question-container">
+      <div id="question-text"></div>
+      <div id="options"></div>
+    </div>
+
+    <div id="button-container">
+      <button id="back-button" style="display: none;">Back</button>
+      <button id="next-button" style="display: none;">Next</button>
+
+    </div>
+    
+  </div>
+
+  
+ 
+  <div id="result-page" style="display: none;">
+  </div>
+
+
+  <div id="group-color-display" style="width: 100%; margin-top: 20px;"></div>
+ 
+</body>
+</html>

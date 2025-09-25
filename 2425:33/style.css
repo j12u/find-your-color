@@ -1,0 +1,244 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent !important;
+  overflow: hidden;
+}
+
+/* 캔버스를 가장 아래에 고정 */
+#noise-container canvas {
+  position: absolute; /* 화면에 절대 위치로 배치 */
+  top: 0;
+  left: 0;
+  width: 100%; /* 화면 너비 꽉 채우기 */
+  height: calc(var(--vh, 1vh) * 100);
+  z-index: -10; /* 다른 요소보다 뒤에 배치 */
+}
+
+#noise-container {
+  position: absolute; /* 화면에 절대 위치로 배치 */
+  top: 0;
+  left: 0;
+  width: 100%; /* 화면 너비 꽉 채우기 */
+  height: calc(var(--vh, 1vh) * 100);
+  z-index: -10; /* 다른 요소보다 뒤에 배치 */
+  overflow: hidden;
+}
+
+#gradient-box {
+  position: fixed; /* 화면 하단에 고정 */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70vh; /* 그라데이션 높이 */
+  background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5456310679611651) 70%, rgba(0,0,0,0) 90%, rgba(0,0,0,0) 100%);
+  z-index: 1; /* 텍스트와 버튼 뒤에 위치 */
+}
+
+
+/* inear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);*/
+/* 컨테이너 정렬 변경 */
+#mobile-container {
+  position: relative; /* 내부 요소의 배치 기준 */
+  z-index: 2; /* 노이즈보다 위에 표시 */
+  width: 100%;
+  height: calc(var(--vh, 1vh) * 100); /* 화면높이 */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: transparent;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  
+}
+
+#progress-numbers {
+  all: unset; /* 모든 상속된 스타일 초기화 */
+  font-family: "General Sans", Arial, sans-serif !important; /* 폰트 강제 적용 */
+  font-weight: 400 !important; /* 일반 두께 강제 적용 */
+  font-style: normal !important;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+#progress-numbers::before {
+  content: ""; /* 의사 요소를 추가 */
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%); /* 위에서 아래로 그라데이션 */
+  z-index: -1; /* 텍스트 뒤로 배치 */
+}
+
+#progress-numbers span {
+  font-size: 18px;
+  font-weight: normal !important; /* 일반 두께로 설정 */
+  color: #ffffff; /* 기본 색상 */
+}
+
+#progress-numbers span.active {
+  color: #ccc; /* 현재 진행 중인 숫자의 색상 */
+  font-weight: normal !important; /* 강조가 필요하지 않을 경우 */
+}
+#question-container {
+  position: fixed;
+  top: 49vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  z-index: 3;
+}
+
+#question-text {
+  color: #ccc;
+  font-size: 18px;
+  font-weight: 100;
+  text-align: center;
+  z-index: 5;
+  margin-bottom: 20px; /* 질문과 선택지 간 여백 추가 */
+  font-family: "General Sans";
+  font-weight: 500;
+}
+/* 선택지 컨테이너: 전체 중앙 정렬 유지 */
+#options {
+  display: flex;
+  flex-direction: column; /* 버튼들을 세로 정렬 */
+  gap: 2px; /* 버튼 간격 */
+  align-items: center; /* 전체 선택지 중앙 정렬 */
+  width: 100%;
+}
+
+/* 선택지 버튼 */
+#options button {
+  background-color: transparent; /* 버튼 배경색 */
+  color: white; /* 글자 색 */
+  font-size: 16px; /* 글자 크기 */
+  font-weight: normal; /* 글자 굵기 */
+  padding: 10px 20px; /* 내부 여백 */
+  border: none; /* 테두리 제거 */
+  border-radius: 5px; /* 버튼의 모서리를 둥글게 */
+  cursor: pointer; /* 마우스를 올릴 때 커서 변경 */
+  transition: all 0.3s ease; /* 마우스 올릴 때 애니메이션 */
+  
+  width: 100%; /* 버튼이 부모 요소(#options)의 크기에 맞게 확장 */
+  max-width: 400px; /* 버튼 최대 너비 제한 (조정 가능) */
+  
+  display: flex; /* 내부 텍스트 정렬을 위해 flex 사용 */
+  justify-content: flex-start; /* 내부 텍스트를 왼쪽 정렬 */
+  text-align: left; /* 텍스트 자체도 왼쪽 정렬 */
+  align-items: center; /* 텍스트를 수직 중앙 정렬 */
+  font-family: "General Sans";
+}
+
+
+#options button:hover {
+  background-color: rgba(95, 95, 95, 1); /* 호버 시 배경색 */
+  transform: scale(1.05); /* 약간 확대 효과 */
+}
+
+#options button:active {
+  transform: scale(1); /* 클릭 시 크기 원래대로 */
+}
+
+#button-container {
+  position: fixed; /* 화면 하단에 고정 */
+  display: flex; /* 버튼들을 가로로 정렬 */
+  bottom: 2vh; /* 화면 아래에서 약간 띄우기 */
+  left: 50%;
+  transform: translateX(-50%);
+  justify-content: space-between; /* 버튼 정렬 */
+  align-items: center; /* 수직 가운데 정렬 */
+  gap: 20px; /* 버튼 간 간격 */
+  margin-top: 10px; /* 선택지와 버튼 간 간격 */
+  width: 90%; /* 버튼 컨테이너 전체 너비 차지 */
+  max-width: 500px; /* 최대 너비 제한 */
+  z-index: 3;
+  padding-bottom: env(safe-area-inset-bottom); /* iOS 안전 영역 대응 */
+}
+
+
+#back-button {
+  position: relative;
+  background-color: transparent;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 0 !important; /* 항상 왼쪽에 고정 */
+  order: 0 !important; /* 왼쪽에 고정 */
+  z-index: 3;
+  font-family: "General Sans";
+}
+
+#back-button:hover {
+  background-color: rgba(95, 95, 95, 1); /* 호버 시 배경색 */
+  transform: scale(1.05); /* 확대 효과 */
+}
+
+#next-button {
+  position: relative;
+  background-color: transparent;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right: 0!important; /* 버튼을 항상 오른쪽에 고정 */
+  order: 1!important; /* 항상 오른쪽에 고정 */
+  z-index: 3;
+  font-family: "General Sans";
+}
+
+#next-button:hover {
+  background-color: rgba(95, 95, 95, 1); /* 호버 시 배경색 */
+  transform: scale(1.05); /* 확대 효과 */
+}
+
+/* style.css */
+#result-page {
+  display: none; /* 초기에는 숨김 */
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  position: fixed; /* fixed로 설정하여 전체 화면을 덮도록 */
+  top: 0;
+  left: 0;
+  z-index: 1000; /* 다른 요소들보다 위에 표시 */
+}
+
+#mixed-color-display,
+#group-color-display {
+    display: none;
+}
+
+#button-container {
+  padding-bottom: env(safe-area-inset-bottom); /* ✅ 추가! */
+}
+
+/* 1번 문제일 때만 next 오른쪽 정렬 */
+.button-single-right {
+  justify-content: flex-end !important;
+}
